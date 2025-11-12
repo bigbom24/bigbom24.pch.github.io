@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0, viewport-fit=cover">
+    <title>กิจกรรมแชร์ LIFF รับเครดิตฟรี</title>
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Prompt', sans-serif;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #2c0b48 0%, #1a0033 100%); /* พื้นหลังหน้าเว็บม่วงเข้ม */
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            max-width: 450px;
+            width: 90%;
+            background-color: #212121;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 25px rgba(100, 0, 150, 0.7);
+        }
+        .top-text {
+            /* ข้อความด้านบนปุ่ม */
+            font-size: 20px;
+            font-weight: bold;
+            color: #FFEB3B; /* สีเหลืองทอง */
+            margin-bottom: 25px;
+            text-shadow: 0 0 5px #000;
+        }
+        .share-button {
+            /* ปุ่ม "กดแชร์ให้เพื่อน/กลุ่ม" */
+            background-color: #9C27B0; /* สีม่วงเข้ม */
+            color: white;
+            border: 3px solid #FFEB3B; /* ขอบเหลืองทอง */
+            padding: 18px 40px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 22px;
+            margin: 15px 0;
+            cursor: pointer;
+            border-radius: 50px; 
+            font-weight: bold;
+            box-shadow: 0 6px #7B1FA2;
+            transition: all 0.2s;
+            letter-spacing: 1px;
+        }
+        .share-button:active {
+            box-shadow: 0 2px #7B1FA2;
+            transform: translateY(4px);
+        }
+        .status-message {
+            margin-top: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        .bottom-text {
+            color: #FFEB3B; /* สีเหลืองทอง */
+            margin-top: 25px;
+            font-size: 16px;
+            background-color: #333333;
+            padding: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <p class="top-text">🔥 กิจกรรมด่วน! แชร์ปุ๊บ รับเครดิตฟรี 100.- ทันที!</p>
+
+        <button class="share-button" id="btnShare" onclick="shareFlexMessage()">
+            ➡️ กดแชร์ให้เพื่อน/กลุ่ม ⬅️
+        </button>
+
+        <div id="status" class="status-message" style="display: none;"></div>
+
+        <p class="bottom-text">แชร์ครบตามเงื่อนไข (แคปภาพส่ง) แล้วติดต่อแอดมินเพื่อรับสิทธิ์!</p>
+    </div>
+
+    <script>
+        // *** LIFF ID ใหม่ ***
+        const LIFF_ID = "2008464608-954YawrP"; 
+
+        // โครงสร้าง Flex Message พร้อมปรับสีพื้นหลังให้เข้ากับภาพ
+        const flexMessage = {
+            "type": "bubble",
+            "hero": {
+                "type": "image",
+                // *** URL รูปภาพ Flex ใหม่ ***
+                "url": "https://img5.pic.in.th/file/secure-sv1/aab7752d-8588-4fa6-90c7-2dd60fc3057b.jpg",
+                "size": "full",
+                "aspectRatio": "20:13",
+                "aspectMode": "cover",
+                "action": {
+                    "type": "uri",
+                    "uri": "https://porsches88.com"
+                }
+            },
+            "body": {
+                "type": "box",
+                "layout": "vertical",
+                "backgroundColor": "#4A148C", // <--- สีม่วงเข้ม
+                "contents": [
+                    {
+                        "type": "text",
+                        "text": "🎉 PORSCHES88 แจกฟรี 100.- ถอนได้จริง!",
+                        "weight": "bold",
+                        "size": "xl",
+                        "align": "center",
+                        "color": "#FFEB3B" // สีเหลืองทอง
+                    },
+                    {
+                        "type": "text",
+                        "text": "โอกาสสุดท้าย! เพียงแชร์กิจกรรมนี้ตามเงื่อนไขเพื่อรับเครดิตทันที",
+                        "size": "sm",
+                        "margin": "md",
+                        "wrap": true,
+                        "align": "center",
+                        "color": "#FFFFFF"
+                    }
+                ]
+            },
+            "footer": {
+                "type": "box",
+                "layout": "vertical",
+                "spacing": "sm",
+                "backgroundColor": "#212121", // <--- สีดำเข้ม
+                "contents": [
+                    {
+                        "type": "button",
+                        "style": "primary",
+                        "color": "#FFD700", // สีทองสำหรับปุ่มแรก
+                        "action": {
+                            "type": "uri",
+                            "label": "➡️รับฟรี100.-⬅️",
+                            // *** URL ปุ่มที่ 1 ใหม่ ***
+                            "uri": "https://lin.ee/3lSdw1C"
+                        }
+                    },
+                    {
+                        "type": "button",
+                        "style": "secondary",
+                        "color": "#E91E63", // สีชมพู/แดง สำหรับปุ่มที่สอง
+                        "action": {
+                            "type": "uri",
+                            "label": "อยากรวยคลิก",
+                            // *** URL ปุ่มที่ 2 ใหม่ ***
+                            "uri": "https://porsches88.com"
+                        }
+                    }
+                ]
+            }
+        };
+
+        // ฟังก์ชันเริ่มต้น LIFF และ Login
+        function initializeLiff() {
+            liff.init({
+                liffId: LIFF_ID
+            }).then(() => {
+                if (!liff.isLoggedIn() && !liff.isInClient()) {
+                    liff.login();
+                }
+            }).catch((err) => {
+                console.error("LIFF initialization failed", err);
+                document.getElementById('status').style.display = 'block';
+                document.getElementById('status').innerHTML = '⚠️ LIFF ไม่สามารถเริ่มต้นได้';
+            });
+        }
+
+        // ฟังก์ชันสำหรับแชร์ Flex Message
+        async function shareFlexMessage() {
+            if (!liff.isLoggedIn()) {
+                liff.login();
+                return;
+            }
+
+            if (!liff.isApiAvailable('shareTargetPicker')) {
+                alert('ฟังก์ชัน Share Target Picker ไม่พร้อมใช้งานในเวอร์ชัน LINE ของคุณ');
+                return;
+            }
+
+            try {
+                const result = await liff.shareTargetPicker(
+                    [
+                        {
+                            "type": "flex",
+                            "altText": "กิจกรรมพิเศษ! รับฟรี 100.- จาก PORSCHES88",
+                            "contents": flexMessage
+                        }
+                    ],
+                    { isMultiple: true }
+                );
+
+                document.getElementById('status').style.display = 'block';
+
+                if (result) {
+                    document.getElementById('status').innerHTML = '✅ “แชร์สำเร็จ! กรุณาแคปภาพส่งแอดมิน”';
+                } else {
+                    document.getElementById('status').innerHTML = '❌ การแชร์ถูกยกเลิก';
+                }
+
+            } catch (error) {
+                console.error("Error sharing message", error);
+                document.getElementById('status').style.display = 'block';
+                document.getElementById('status').innerHTML = '⚠️ เกิดข้อผิดพลาดในการแชร์';
+            }
+        }
+
+        // เริ่มต้น LIFF เมื่อหน้าเว็บโหลด
+        window.onload = initializeLiff;
+    </script>
+</body>
+</html>
